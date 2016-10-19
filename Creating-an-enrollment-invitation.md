@@ -23,4 +23,10 @@ Parameters:
 
 -invitationTemplate, pinTemplate, confirmationTemplate. Same story as for the agent Template, however the invitation template contains the URL, and the pin Template the one time passcode. All of these are optional. The default is blank unless you specify this value. 
 
- 
+ ## Bulk enrollment
+
+This being powershell, you can pipeline information into this command. For example, say you create a long CSV file where you specify the usernames (UPN), OS, phone number, ownership etc). The CSV file is called users.csv. 
+
+    import-csv -path users.csv | %{ new-XMEnrollment -user $_.upn -os $_.os -ownership $_.ownership -phoneNumber $_.phoneNumber -notifyNow "true"}
+
+Note: The template for agent notifications is different for iOS and android devices. Hence, if you want to use the templates, my suggestion would be to create a CSV file for iOS and another one for Android and import them that way. 
