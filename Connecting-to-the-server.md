@@ -8,11 +8,11 @@ As of version 1.2.0 you can also use a PScredential object. The credential objec
 
 To use a PScredential object, do the following:
 
-   $credential = get-credential
-   new-xmsession -credential $credential -server mdm.someserver.com
+  ` $credential = get-credential`
+   `new-xmsession -credential $credential -server mdm.someserver.com`
 
 You can further shorten that to:
 
-   new-xmsession -credential (get-credential) -server mdm.someserver.com
+`new-xmsession -credential (get-credential) -server mdm.someserver.com`
 
  
